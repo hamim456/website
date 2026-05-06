@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torento | Modern Lifestyle, Tech & Home Decor</title>
+  <meta name="description" content="Discover premium home decor, latest electronics, and stylish fashion at Torento. Elevate your lifestyle with quality products.">
+  <meta name="keywords" content="electronics, home decor, fashion, clothing, smart home, Torento">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://torento.com/">
+  <meta property="og:title" content="Torento | Modern Lifestyle, Tech & Home Decor">
+  <meta property="og:description" content="Discover premium home decor, latest electronics, and stylish fashion at Torento. Elevate your lifestyle with quality products.">
+  <meta property="og:image" content="images/hero_banner.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://torento.com/">
+  <meta property="twitter:title" content="Torento | Modern Lifestyle, Tech & Home Decor">
+  <meta property="twitter:description" content="Discover premium home decor, latest electronics, and stylish fashion at Torento. Elevate your lifestyle with quality products.">
+  <meta property="twitter:image" content="images/hero_banner.png">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://torento.com/">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- Netlify Forms hidden form for bot detection -->
+  <form name="torento-order" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="customer-name">
+    <input type="tel" name="phone">
+    <input type="text" name="address">
+    <input type="text" name="product-name">
+    <input type="number" name="quantity">
+    <textarea name="notes"></textarea>
+  </form>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="Torento Logo" style="height: 110px; width: auto; max-width: 350px; object-fit: contain;">
+  </a>
+  <div class="nav-search-container" role="search">
+    <div class="nav-search">
+      <span class="search-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </span>
+      <input type="search" id="desktopSearch" placeholder="Search home decor, tech, style…" aria-label="Search products" oninput="handleSearch(this.value)" autocomplete="off">
+    </div>
+    <div class="search-results-dropdown" id="searchResults"></div>
+  </div>
+  <div class="nav-actions">
+    <a class="nav-btn btn-whatsapp" href="https://wa.me/8801700000000?text=Hi+Torento!+I+want+to+place+an+order." target="_blank" rel="noopener" id="navWaBtn">
+      <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.825.737 5.476 2.027 7.782L0 32l8.418-2.008A15.934 15.934 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.09a13.04 13.04 0 01-6.64-1.818l-.475-.282-4.998 1.192 1.27-4.866-.31-.5A13.045 13.045 0 012.91 16C2.91 8.756 8.756 2.91 16 2.91S29.09 8.756 29.09 16 23.244 29.09 16 29.09zm7.18-9.755c-.394-.197-2.33-1.149-2.691-1.28-.361-.13-.624-.197-.887.197-.262.394-1.018 1.28-1.248 1.543-.23.263-.46.296-.854.099-.394-.197-1.663-.613-3.167-1.953-1.17-1.043-1.96-2.332-2.19-2.726-.23-.394-.025-.607.172-.804.177-.177.394-.46.59-.69.197-.23.263-.394.394-.657.13-.263.066-.493-.033-.69-.099-.197-.887-2.135-1.215-2.923-.32-.768-.645-.664-.887-.676-.23-.013-.493-.016-.756-.016s-.69.099-.952.493c-.263.394-1.018 1.28-1.018 3.12 0 1.841 1.313 3.616 1.477 3.837.197.263 2.558 4.079 6.27 5.561.876.348 1.56.556 2.093.712.88.258 1.681.221 2.313.134.706-.099 2.33-.952 2.658-1.871.33-.919.33-1.706.23-1.871-.099-.164-.362-.263-.756-.46z"/></svg>
+      WhatsApp
+    </a>
+    <button class="btn-cart-nav" onclick="openCart()" id="cartNavBtn" aria-label="Shopping cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="cart-text">Cart</span>
+      <span class="cart-badge" id="cartBadge1">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-search-container">
+    <div class="mobile-search">
+      <span>🔍</span>
+      <input type="search" id="mobileSearch" placeholder="Search products…" oninput="handleSearch(this.value)" autocomplete="off">
+    </div>
+    <div class="search-results-dropdown" id="searchResultsMobile"></div>
+  </div>
+  <a class="mobile-wa" href="https://wa.me/8801700000000?text=Hi+Torento!+I+want+to+place+an+order." target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.825.737 5.476 2.027 7.782L0 32l8.418-2.008A15.934 15.934 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.18 19.335c-.394-.197-2.33-1.149-2.691-1.28-.361-.13-.624-.197-.887.197-.262.394-1.018 1.28-1.248 1.543-.23.263-.46.296-.854.099-.394-.197-1.663-.613-3.167-1.953-1.17-1.043-1.96-2.332-2.19-2.726-.23-.394-.025-.607.172-.804.177-.177.394-.46.59-.69.197-.23.263-.394.394-.657.13-.263.066-.493-.033-.69-.099-.197-.887-2.135-1.215-2.923-.32-.768-.645-.664-.887-.676-.23-.013-.493-.016-.756-.016s-.69.099-.952.493c-.263.394-1.018 1.28-1.018 3.12 0 1.841 1.313 3.616 1.477 3.837.197.263 2.558 4.079 6.27 5.561.876.348 1.56.556 2.093.712.88.258 1.681.221 2.313.134.706-.099 2.33-.952 2.658-1.871.33-.919.33-1.706.23-1.871-.099-.164-.362-.263-.756-.46z"/></svg>
+    Order via WhatsApp
+  </a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" aria-label="Hero banner">
+  <div class="hero-bg">
+    <img src="images/hero_banner.png" alt="Fresh groceries and household essentials">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ Premium Lifestyle · Global Shipping</div>
+    <h1>Elevate Your Home,<br><span>Upgrade Your Tech</span></h1>
+    <p>Discover a curated collection of modern home decor, cutting-edge electronics, and timeless fashion — all in one place.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" data-scroll="products" id="shopNowBtn">Shop Now
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+      </button>
+      <a class="btn-outline" href="https://wa.me/8801700000000?text=Hi+Torento!+I+need+help+with+my+order." target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        Contact Us
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">500+</div><div class="label">Happy Customers</div></div>
+      <div class="stat"><div class="num">100+</div><div class="label">Products</div></div>
+      <div class="stat"><div class="num">4.9★</div><div class="label">Customer Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CATEGORIES ── -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <h2>Shop by <span>Category</span></h2>
+      <p>Find exactly what you need</p>
+    </div>
+  </div>
+  <div class="categories-grid">
+    <a class="cat-card active" href="#" data-filter="all" id="cat-all">
+      <div class="cat-icon">✨</div>
+      <span class="cat-name">All Items</span>
+    </a>
+    <a class="cat-card" href="#" data-filter="home-decor" id="cat-home-decor">
+      <div class="cat-icon">🏠</div>
+      <span class="cat-name">Home Decor</span>
+    </a>
+    <a class="cat-card" href="#" data-filter="electronics" id="cat-electronics">
+      <div class="cat-icon">💻</div>
+      <span class="cat-name">Electronics</span>
+    </a>
+    <a class="cat-card" href="#" data-filter="fashion" id="cat-fashion">
+      <div class="cat-icon">👕</div>
+      <span class="cat-name">Fashion</span>
+    </a>
+    <a class="cat-card" href="#" data-filter="accessories" id="cat-accessories">
+      <div class="cat-icon">🕶️</div>
+      <span class="cat-name">Accessories</span>
+    </a>
+  </div>
+</div>
+
+<!-- ── PRODUCTS ── -->
+<div class="section" id="productsSection">
+  <div class="section-header">
+    <div>
+      <h2>Our <span>Products</span></h2>
+      <p>Fresh, quality items at affordable prices</p>
+    </div>
+  </div>
+  <div class="filter-row">
+    <div class="filter-bar" role="group" aria-label="Filter products">
+      <button class="filter-btn active" data-filter="all">All Items</button>
+      <button class="filter-btn" data-filter="home-decor">Home Decor</button>
+      <button class="filter-btn" data-filter="electronics">Electronics</button>
+      <button class="filter-btn" data-filter="fashion">Fashion</button>
+      <button class="filter-btn" data-filter="accessories">Accessories</button>
+    </div>
+    <div class="sort-wrapper">
+      <label for="sortProducts">Sort By:</label>
+      <select id="sortProducts" onchange="handleSort(this.value)">
+        <option value="default">Default</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- ── PROMO BANNER ── -->
+<section class="promo-section" aria-label="Promotion">
+  <div class="promo-inner">
+    <div class="promo-text">
+      <h2>🎉 First Order Discount!</h2>
+      <p>Mention "TORENTO10" on WhatsApp and get 10% off your first order.</p>
+    </div>
+    <a class="btn-promo" href="https://wa.me/8801700000000?text=Hi!+I+want+to+use+code+TORENTO10+for+my+first+order." target="_blank" rel="noopener">Claim Offer →</a>
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<div class="section">
+  <div class="section-header">
+    <div>
+      <h2>Why Choose <span>Torento</span>?</h2>
+      <p>We're committed to quality and convenience</p>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+      </div>
+      <h3>Express Shipping</h3>
+      <p>Secure packaging and fast delivery to your doorstep. Track your order in real-time.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      </div>
+      <h3>Authentic Products</h3>
+      <p>100% genuine electronics and handcrafted decor. Quality you can see and feel.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+      </div>
+      <h3>Expert Support</h3>
+      <p>Our team is available on WhatsApp to help with tech specs or styling advice.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      </div>
+      <h3>Secure Checkout</h3>
+      <p>Multiple payment options and end-to-end encryption for your peace of mind.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Torento Logo" style="height: 140px; width: auto; max-width: 400px; object-fit: contain; margin-bottom: 16px; filter: brightness(0) invert(1);">
+        <p>Your trusted source for premium home decor, latest electronics, and stylish fashion. Elevate your lifestyle.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#productsSection">Products</a></li>
+          <li><a href="#" data-scroll="products">Shop Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Home Decor</a></li>
+          <li><a href="#">Electronics</a></li>
+          <li><a href="#">Fashion</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact</h4>
+        <ul>
+          <li>📱 <span>+880 170 000 0000</span></li>
+          <li>📧 <span>hello@torento.shop</span></li>
+          <li>📍 <span>Dhaka, Bangladesh</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Torento. All rights reserved.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="https://wa.me/8801700000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.825.737 5.476 2.027 7.782L0 32l8.418-2.008A15.934 15.934 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0z"/></svg>
+        </a>
+        <a class="social-btn" href="#" aria-label="Facebook">f</a>
+        <a class="social-btn" href="#" aria-label="Instagram">📸</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── CART DRAWER ── -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart">
+  <div class="cart-head">
+    <h3>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Your Cart
+    </h3>
+    <button class="cart-close" onclick="closeCart()" aria-label="Close cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <div class="cart-body">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+      </div>
+      <p>Your cart is empty.<br><span style="font-size:0.9rem; font-weight:500; opacity:0.7">Add some items to get started!</span></p>
+    </div>
+    <div id="cartItems" style="display:none"></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cartTotal">৳0</span>
+    </div>
+    <button class="btn-checkout" onclick="proceedToCheckout()">
+      Proceed to Checkout
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ── QUICK VIEW MODAL ── -->
+<div class="qv-overlay" id="quickViewModal" role="dialog" aria-modal="true">
+  <div class="qv-modal">
+    <button class="qv-close" onclick="closeQuickView()" aria-label="Close">✕</button>
+    <div class="qv-img-side">
+      <div id="qvImgSlider" style="width:100%;text-align:center"></div>
+      <div class="qv-dots" id="qvDots"></div>
+      <button class="qv-arrow qv-prev" onclick="qvSlide(-1)" aria-label="Previous">‹</button>
+      <button class="qv-arrow qv-next" onclick="qvSlide(1)" aria-label="Next">›</button>
+    </div>
+    <div class="qv-info-side">
+      <div class="qv-cat" id="qvCategory"></div>
+      <div class="qv-name" id="qvName"></div>
+      <div class="qv-store" id="qvStore"></div>
+      <div class="product-rating" id="qvRating"></div>
+      <div class="qv-price-row">
+        <span class="qv-price" id="qvPrice"></span>
+        <span class="qv-old-price" id="qvOldPrice"></span>
+      </div>
+      <p class="qv-desc" id="qvDesc"></p>
+      <div class="qv-qty-row">
+        <label for="qvQty">Quantity:</label>
+        <input type="number" id="qvQty" min="1" value="1">
+      </div>
+      <div class="qv-actions">
+        <button class="qv-btn-cart" id="qvAddCart">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+        <a class="qv-btn-wa" id="qvWaBtn" href="#" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.825.737 5.476 2.027 7.782L0 32l8.418-2.008A15.934 15.934 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.18 19.335c-.394-.197-2.33-1.149-2.691-1.28-.361-.13-.624-.197-.887.197-.262.394-1.018 1.28-1.248 1.543-.23.263-.46.296-.854.099-.394-.197-1.663-.613-3.167-1.953-1.17-1.043-1.96-2.332-2.19-2.726-.23-.394-.025-.607.172-.804.177-.177.394-.46.59-.69.197-.23.263-.394.394-.657.13-.263.066-.493-.033-.69-.099-.197-.887-2.135-1.215-2.923-.32-.768-.645-.664-.887-.676-.23-.013-.493-.016-.756-.016s-.69.099-.952.493c-.263.394-1.018 1.28-1.018 3.12 0 1.841 1.313 3.616 1.477 3.837.197.263 2.558 4.079 6.27 5.561.876.348 1.56.556 2.093.712.88.258 1.681.221 2.313.134.706-.099 2.33-.952 2.658-1.871.33-.919.33-1.706.23-1.871-.099-.164-.362-.263-.756-.46z"/></svg>
+          Order via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ORDER MODAL ── -->
+<div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">🛒 Place Your Order</h3>
+      <p>Fill in your details — we'll confirm via call/WhatsApp</p>
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Form Section -->
+      <div id="formSection">
+        <p style="font-size:0.88rem;color:#6b7280;margin-bottom:0.4rem;">
+          Ordering: <strong id="modalProductPrice" style="color:#2E7D32"></strong>
+        </p>
+        <p class="checkout-total" id="checkoutTotal"></p>
+        <form id="orderForm" name="torento-order" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="torento-order">
+          <input type="hidden" name="bot-field" style="display:none">
+          <div class="form-group">
+            <label for="customerName">Your Name *</label>
+            <input type="text" id="customerName" name="customer-name" placeholder="e.g. Rahim Uddin" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phoneNumber">Phone Number *</label>
+              <input type="tel" id="phoneNumber" name="phone" placeholder="01XXXXXXXXX" required>
+            </div>
+            <div class="form-group">
+              <label for="quantity">Quantity *</label>
+              <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="address">Delivery Address *</label>
+            <textarea id="address" name="address" placeholder="House, Road, Area, City" required></textarea>
+          </div>
+          <div class="form-group" style="display:none">
+            <input type="text" id="modalProductName" name="product-name" readonly>
+          </div>
+          <div class="form-group">
+            <label for="notes">Special Notes (optional)</label>
+            <input type="text" id="notes" name="notes" placeholder="e.g. Call before delivery">
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">✅ Place Order</button>
+        </form>
+        <div class="divider">or</div>
+        <a class="modal-wa" id="modalWaBtn" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.825.737 5.476 2.027 7.782L0 32l8.418-2.008A15.934 15.934 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.18 19.335c-.394-.197-2.33-1.149-2.691-1.28-.361-.13-.624-.197-.887.197-.262.394-1.018 1.28-1.248 1.543-.23.263-.46.296-.854.099-.394-.197-1.663-.613-3.167-1.953-1.17-1.043-1.96-2.332-2.19-2.726-.23-.394-.025-.607.172-.804.177-.177.394-.46.59-.69.197-.23.263-.394.394-.657.13-.263.066-.493-.033-.69-.099-.197-.887-2.135-1.215-2.923-.32-.768-.645-.664-.887-.676-.23-.013-.493-.016-.756-.016s-.69.099-.952.493c-.263.394-1.018 1.28-1.018 3.12 0 1.841 1.313 3.616 1.477 3.837.197.263 2.558 4.079 6.27 5.561.876.348 1.56.556 2.093.712.88.258 1.681.221 2.313.134.706-.099 2.33-.952 2.658-1.871.33-.919.33-1.706.23-1.871-.099-.164-.362-.263-.756-.46z"/></svg>
+          Order via WhatsApp Instead
+        </a>
+      </div>
+      <!-- Success Section -->
+      <div class="success-msg" id="successSection" style="display:none">
+        <div class="success-icon">✅</div>
+        <h3>Order Received!</h3>
+        <p>Thank you! We will contact you soon to confirm your order and arrange delivery.</p>
+        <button class="btn-close-success" onclick="closeModal()">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Floating WhatsApp (mobile only) -->
+<a class="mobile-wa-float" href="https://wa.me/8801700000000?text=Hi+Torento!+I+want+to+place+an+order." target="_blank" rel="noopener" aria-label="Order via WhatsApp">
+  <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.825.737 5.476 2.027 7.782L0 32l8.418-2.008A15.934 15.934 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.18 19.335c-.394-.197-2.33-1.149-2.691-1.28-.361-.13-.624-.197-.887.197-.262.394-1.018 1.28-1.248 1.543-.23.263-.46.296-.854.099-.394-.197-1.663-.613-3.167-1.953-1.17-1.043-1.96-2.332-2.19-2.726-.23-.394-.025-.607.172-.804.177-.177.394-.46.59-.69.197-.23.263-.394.394-.657.13-.263.066-.493-.033-.69-.099-.197-.887-2.135-1.215-2.923-.32-.768-.645-.664-.887-.676-.23-.013-.493-.016-.756-.016s-.69.099-.952.493c-.263.394-1.018 1.28-1.018 3.12 0 1.841 1.313 3.616 1.477 3.837.197.263 2.558 4.079 6.27 5.561.876.348 1.56.556 2.093.712.88.258 1.681.221 2.313.134.706-.099 2.33-.952 2.658-1.871.33-.919.33-1.706.23-1.871-.099-.164-.362-.263-.756-.46z"/></svg>
+  WhatsApp Order
+</a>
+
+  <!-- Scroll to Top -->
+  <button id="scrollToTop" style="position: fixed; bottom: 80px; right: 24px; width: 44px; height: 44px; background: white; border: 1.5px solid var(--border); border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 7000; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: 0.3s; color: var(--primary);">
+    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+  </button>
+
+  <script src="script.js"></script>
+  <script>
+    const scrollBtn = document.getElementById("scrollToTop");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+        scrollBtn.style.display = "flex";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    scrollBtn.onclick = function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  </script>
+</body>
+</html>
